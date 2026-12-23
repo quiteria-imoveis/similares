@@ -170,7 +170,7 @@ function sortBy(arr) {
   return a;
 }
 function extRow(e) {
-  const facts = [e.tipo, e.m2 ? e.m2 + " m²" : "m² n/i", e.q + " q", e.vagas == null ? "vaga n/i" : e.vagas + (e.vagas > 1 ? " vagas" : " vaga")].join(" · ");
+  const facts = [e.tipo, e.m2 ? e.m2 + " m²" : "m² n/i", e.q + " q", e.vagas == null ? "vaga n/i" : e.vagas + (e.vagas === 1 ? " vaga" : " vagas")].join(" · ");
   const src = [e.imob, e.ref].filter(Boolean).join(" ");
   const url = safeUrl(e.url);
   return `<li><div><div class="price">${esc(brl(e.preco))}</div><div class="where">${esc(e.bairro)}${e.rua ? " · " + esc(e.rua) : ""}</div></div>
