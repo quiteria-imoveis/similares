@@ -64,20 +64,14 @@ details p,details ul{font-size:.84rem;margin-bottom:12px}
 details ul{padding-left:20px;max-width:95ch}details li{margin:5px 0}
 .foot{color:var(--texto2);font-size:.75rem;text-align:center;margin:12px 0 4px}
 .acoes{display:flex;justify-content:center;margin:14px 0 6px}
-/* tela de login, igual à do Avaliador */
-.lock-screen{position:fixed;inset:0;z-index:1000;background:#0e0e0e;display:flex;align-items:center;justify-content:center;padding:24px}
-.lock-box{max-width:360px;width:100%;background:#1a1a1a;border:1px solid #2e2e2e;border-radius:var(--r-m);padding:28px 24px;box-shadow:0 2px 8px rgba(0,0,0,.5);text-align:center}
-.lock-box h1{font-size:18px;color:#f2f2f2;margin:0 0 6px}
-.lock-box .lock-sub{font-size:13px;color:#b3b3b3;margin:0 0 20px;line-height:1.5}
-.lock-box .campo{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;text-align:left}
-.lock-box .campo label{font-size:13px;font-weight:600;color:#b3b3b3}
-.lock-box input{border:1px solid #2e2e2e;border-radius:var(--r-p);padding:14px 12px;font-size:16px;width:100%;background:#121212;color:#f2f2f2;min-height:48px}
-.lock-box input:focus{outline:none;border-color:#a7c0da}
-.btn-primario{background:#f2f2f2;color:#0e0e0e;border:none;padding:14px 18px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;width:100%;min-height:48px}
-.btn-primario:active{background:#d0d0d0}
-.btn-primario:disabled{opacity:.6;cursor:not-allowed}
-.lock-erro{display:none;background:#241d12;border:1px solid #5c4a1a;color:#e0c080;padding:10px 12px;border-radius:var(--r-p);font-size:13px;margin-top:14px;text-align:left}
-.lock-erro:not(:empty){display:block}
+/* tela de login (a mesma de antes, dentro da página) */
+.login{max-width:70ch}
+form.lock{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+form.lock input{font-size:16px;min-height:44px;padding:0 14px;border:1px solid #BDBDBD;border-radius:var(--r-p);background:#fff;color:#222;flex:1 1 220px}
+form.lock button{min-height:44px;padding:0 24px;border:1px solid #222;background:#222;color:#fff;font-weight:700;font-size:.9rem;border-radius:999px;cursor:pointer}
+form.lock button:hover{background:#555;border-color:#555}
+form.lock button:disabled{opacity:.6;cursor:not-allowed}
+.err{color:var(--warn);font-size:.84rem;margin-top:10px;min-height:1.5em}
 @media(max-width:700px){
   header{padding:24px 14px}
   header h1{font-size:2.4rem}
@@ -156,15 +150,10 @@ function renderCorretores() {
 }
 
 function telaLogin(msg) {
-  $("out").innerHTML = `<div class="lock-screen"><div class="lock-box">
-    <h1>Q! Buscador</h1>
-    <p class="lock-sub">Acesso restrito. Entre com o mesmo e-mail e senha do Buscador de Imóveis.</p>
-    <form id="lock">
-      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seuemail@exemplo.com" required></div>
-      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required></div>
-      <button class="btn-primario" id="entrar">Entrar</button>
-      <div class="lock-erro" id="err" role="alert">${esc(msg || "")}</div>
-    </form></div></div>`;
+  $("out").innerHTML = `<div class="card login"><h2>Entrar</h2><p>Use o mesmo e-mail e senha do Buscador de Imóveis. Depois de entrar, escolha o gerente e o corretor.</p>
+    <form class="lock" id="lock"><input id="email" type="email" autocomplete="username" aria-label="E-mail" placeholder="E-mail" required>
+    <input id="senha" type="password" autocomplete="current-password" aria-label="Senha" placeholder="Senha" required><button id="entrar">Entrar</button></form>
+    <p class="err" id="err" role="alert">${esc(msg || "")}</p></div>`;
   $("email").focus();
 }
 
