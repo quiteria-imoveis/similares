@@ -4,89 +4,116 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Imóveis similares por corretor · Quiteria</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans:wght@400;600&display=swap">
+<title>Q! Similares · Imóveis similares por corretor</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&display=swap">
 <style>
-:root{color-scheme:light;--bg:#fff;--soft:#f2f2f2;--line:#e5e5e5;--ink:#222;--mute:#6b6b6b;--hi:#000;--warn:#b3261e}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",Arial,sans-serif;overflow-x:clip}
-h1,h2,h3,.brand,button,.chip{font-family:Montserrat,Arial,sans-serif}
+/* Visual igual ao Q! Avaliador: fundo branco, cabeçalho #222 arredondado, fonte Sora, botões em pílula */
+:root{color-scheme:light;--card2:#F4F4F4;--borda:#E0E0E0;--texto:#333;--texto2:#777;--titulo:#222;--warn:#b3261e;--r-g:22px;--r-m:16px;--r-p:12px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+[hidden]{display:none !important}
+body{font-family:'Sora','Segoe UI',system-ui,-apple-system,sans-serif;background:#fff;color:var(--texto);padding:12px;font-size:15px;line-height:1.5;overflow-x:clip}
+button,input,select{font-family:inherit}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 20px}
-header{background:#000;color:#fff}
-header .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:18px}
-.brand{font-weight:700;font-size:26px;letter-spacing:.18em;line-height:1;text-decoration:none}
-.brand small{display:block;font-weight:400;font-size:12px;letter-spacing:.3em;margin-top:6px;color:#bdbdbd}
-header p{margin:0;color:#d0d0d0;font-size:14px}
-.hero{background:var(--soft);border-bottom:1px solid var(--line)}
-.hero .wrap{padding-block:28px 22px}
-h1{font-size:clamp(28px,4vw,44px);line-height:1.08;margin:0 0 6px;font-weight:700}
-.sub{color:var(--mute);margin:0 0 20px}
-.lbl{font:600 13px Montserrat,Arial,sans-serif;color:var(--mute);margin:14px 0 8px}
+.wrap{max-width:1200px;margin:0 auto}
+header{background:#222;border-radius:var(--r-g);padding:34px 26px;text-align:center;box-shadow:0 2px 10px rgba(0,0,0,.12);margin-bottom:16px}
+header h1{color:#fff;font-weight:300;font-size:3.9rem;letter-spacing:-.5px;line-height:1;margin-bottom:12px}
+header p{color:#D8D8D8;font-size:.85rem;font-weight:300}
+.card{background:#fff;border:1px solid var(--borda);border-radius:var(--r-m);box-shadow:0 2px 12px rgba(0,0,0,.06);padding:16px;margin-bottom:14px}
+.card h2{font-size:.95rem;font-weight:700;color:var(--titulo);border-left:5px solid #222;border-radius:2px;padding-left:10px;margin-bottom:12px;letter-spacing:.2px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 12px}
+.card h2 .cont{font-weight:400;font-size:.78rem;color:var(--texto2)}
+.card p+p{margin-top:8px}
+.linha-note{font-size:.82rem;color:var(--texto2);margin-bottom:10px}
+.rot{font-size:.72rem;color:var(--texto2);margin:4px 0 6px;letter-spacing:.1px}
+#corretoresBox{margin-top:14px;padding-top:12px;border-top:1px solid var(--borda)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--ink);background:transparent;color:var(--ink);border-radius:2px;padding:0 16px;min-height:44px;font-size:14px;font-weight:600;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--hi);color:#fff;border-color:var(--hi)}
-.chip .n{font-weight:400;opacity:.7;margin-left:6px}
-.chip:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible,button:focus-visible{outline:3px solid var(--mute);outline-offset:2px}
-main .wrap{padding-block:26px 48px}
-.msg{padding:28px;border:1px solid var(--line);background:var(--soft);max-width:70ch}
-.msg h2{margin-top:0}
-form.lock{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
-form.lock input{font:16px "Open Sans",Arial,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--ink);border-radius:2px;flex:1 1 220px}
-form.lock button{min-height:44px;padding:0 22px;border:0;background:#000;color:#fff;font-weight:700;border-radius:2px;cursor:pointer}
-.err{color:var(--warn);margin:10px 0 0;min-height:1.5em}
-.person{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;border-bottom:2px solid var(--ink);padding-bottom:14px}
-.person h2{font-size:clamp(26px,3.4vw,38px);line-height:1.05;margin:0}
-.person .crit{margin:6px 0 0;color:var(--mute)}
-.stats{display:flex;gap:22px}
-.stats div{text-align:right}
-.stats b{display:block;font:700 30px/1 Montserrat,Arial,sans-serif}
-.stats span{font-size:13px;color:var(--mute)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 6px}
-.tools input,.tools select{font:16px "Open Sans",Arial,sans-serif;min-height:44px;padding:0 12px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:2px}
-.tools input{flex:1 1 220px}
-h3{font-size:18px;margin:30px 0 4px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
-h3 span{font:400 14px "Open Sans",Arial,sans-serif;color:var(--mute)}
-.list{list-style:none;margin:0;padding:0}
-.list li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:4px 18px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
-.price{font:700 17px Montserrat,Arial,sans-serif}
-.where{font-weight:600}
-.facts{color:var(--mute);font-size:15px}
-.note{font-size:14px;color:var(--mute)}
-.tag{display:inline-block;font:600 12px Montserrat,Arial,sans-serif;border:1px solid currentColor;padding:1px 7px;margin-left:6px;border-radius:2px;vertical-align:1px}
-.tag.warn{color:var(--warn)}
-.go{font:600 14px Montserrat,Arial,sans-serif;white-space:nowrap;text-underline-offset:3px;padding:10px 0}
-.code{font:600 14px Montserrat,Arial,sans-serif}
-.empty{color:var(--mute);padding:14px 0}
-.out{background:none;border:0;color:#d0d0d0;text-decoration:underline;cursor:pointer;font-size:14px;min-height:44px}
-details{border-top:1px solid var(--line);margin-top:34px;padding-top:6px}
-summary{font:700 17px Montserrat,Arial,sans-serif;cursor:pointer;min-height:44px;display:flex;align-items:center}
-details ul{padding-left:20px;max-width:90ch}details li{margin:6px 0}
-.foot{color:var(--mute);font-size:13px;margin-top:30px}
-@media(max-width:700px){.list li{grid-template-columns:minmax(0,1fr) auto}.list li .facts-col{grid-column:1/-1;order:3}.person{grid-template-columns:1fr}.stats div{text-align:left}}
-@media(prefers-reduced-motion:no-preference){.chip{transition:background .15s,color .15s}}
+.chip{background:#fff;color:#222;border:1px solid #222;border-radius:999px;padding:6px 14px;min-height:34px;font-size:.78rem;font-weight:500;letter-spacing:.1px;cursor:pointer}
+.chip:hover,.chip[aria-pressed=true]{background:#222;color:#fff}
+.chip .n{opacity:.65;margin-left:6px;font-weight:400}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.stat{background:var(--card2);border:1px solid var(--borda);border-radius:var(--r-m);padding:12px;text-align:center}
+.stat .val{font-size:1.05rem;font-weight:700;color:#222}
+.stat .lbl{font-size:.66rem;color:var(--texto2);margin-top:2px;letter-spacing:.1px}
+.stat.destaque{background:#222;border-color:#222}
+.stat.destaque .val{color:#fff}
+.stat.destaque .lbl{color:#CFCFCF}
+.ferramentas{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.busca-in{position:relative;flex:1 1 260px;display:flex}
+.busca-in input{flex:1;width:100%;font-size:.88rem;padding:12px 16px 12px 46px;border:1px solid #BDBDBD;border-radius:999px;background:#fff;color:#222;min-height:44px}
+.busca-in input::placeholder{color:#9A9A9A}
+.busca-lupa{position:absolute;left:18px;top:50%;transform:translateY(-50%);color:#777;pointer-events:none}
+select{padding:9px 12px;border:1px solid #BDBDBD;border-radius:var(--r-p);background:#fff;color:#222;font-size:.85rem;min-height:44px}
+input:focus,select:focus{outline:2px solid #222;outline-offset:-1px}
+.chip:focus-visible,button:focus-visible,summary:focus-visible,a:focus-visible{outline:2px solid #222;outline-offset:2px}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,2fr) auto;gap:4px 18px;padding:11px 0;border-bottom:1px solid var(--borda);align-items:center}
+.list li:last-child{border-bottom:0;padding-bottom:2px}
+.price{font-weight:700;color:#222;font-size:.98rem}
+.where{font-weight:600;color:#222;font-size:.86rem}
+.facts{font-size:.84rem}
+.note{font-size:.76rem;color:var(--texto2)}
+.code{font-size:.76rem;font-weight:600;color:var(--texto2)}
+.tag{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.2px;background:#222;color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:1px}
+.tag.warn{background:var(--warn)}
+.go,#sair{display:inline-block;background:#222;color:#fff;border:1px solid #222;border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:600;letter-spacing:.2px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.go:hover,#sair:hover{background:#555;border-color:#555}
+.empty{color:var(--texto2);font-size:.84rem;padding:4px 0}
+details.card{padding:0 16px}
+summary{font-size:.9rem;font-weight:700;color:#222;cursor:pointer;min-height:48px;display:flex;align-items:center}
+details[open] summary{border-bottom:1px solid var(--borda);margin-bottom:10px}
+details p,details ul{font-size:.84rem;margin-bottom:12px}
+details ul{padding-left:20px;max-width:95ch}details li{margin:5px 0}
+.foot{color:var(--texto2);font-size:.75rem;text-align:center;margin:12px 0 4px}
+.acoes{display:flex;justify-content:center;margin:14px 0 6px}
+/* tela de login, igual à do Avaliador */
+.lock-screen{position:fixed;inset:0;z-index:1000;background:#0e0e0e;display:flex;align-items:center;justify-content:center;padding:24px}
+.lock-box{max-width:360px;width:100%;background:#1a1a1a;border:1px solid #2e2e2e;border-radius:var(--r-m);padding:28px 24px;box-shadow:0 2px 8px rgba(0,0,0,.5);text-align:center}
+.lock-box h1{font-size:18px;color:#f2f2f2;margin:0 0 6px}
+.lock-box .lock-sub{font-size:13px;color:#b3b3b3;margin:0 0 20px;line-height:1.5}
+.lock-box .campo{display:flex;flex-direction:column;gap:8px;margin-bottom:16px;text-align:left}
+.lock-box .campo label{font-size:13px;font-weight:600;color:#b3b3b3}
+.lock-box input{border:1px solid #2e2e2e;border-radius:var(--r-p);padding:14px 12px;font-size:16px;width:100%;background:#121212;color:#f2f2f2;min-height:48px}
+.lock-box input:focus{outline:none;border-color:#a7c0da}
+.btn-primario{background:#f2f2f2;color:#0e0e0e;border:none;padding:14px 18px;border-radius:999px;font-size:16px;font-weight:700;cursor:pointer;width:100%;min-height:48px}
+.btn-primario:active{background:#d0d0d0}
+.btn-primario:disabled{opacity:.6;cursor:not-allowed}
+.lock-erro{display:none;background:#241d12;border:1px solid #5c4a1a;color:#e0c080;padding:10px 12px;border-radius:var(--r-p);font-size:13px;margin-top:14px;text-align:left}
+.lock-erro:not(:empty){display:block}
+@media(max-width:700px){
+  header{padding:24px 14px}
+  header h1{font-size:2.4rem}
+  header p{font-size:.72rem;line-height:1.45}
+  .list li{grid-template-columns:minmax(0,1fr) auto}
+  .list li .facts-col{grid-column:1/-1;order:3}
+  .stats{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .busca-in{flex-basis:100%}
+  .ferramentas select{flex:1 1 0}
+}
+@media(prefers-reduced-motion:no-preference){.chip,.go,#sair{transition:background .15s,color .15s}}
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <a class="brand" href="https://www.quiteriaimoveis.com.br/">QUITERIA<small>IMÓVEIS BOUTIQUE</small></a>
-  <p><span id="rodada"></span> <button class="out" id="sair" hidden>Sair</button></p>
-</div></header>
+<div class="wrap">
+<header>
+  <h1>Q! Similares</h1>
+  <p>Imóveis similares por corretor<span id="rodada"></span></p>
+</header>
 
-<section class="hero"><div class="wrap">
-  <h1>Imóveis similares por corretor</h1>
-  <p class="sub">Uso interno. Entre com o login do Buscador e escolha o gerente e o corretor.</p>
+<section class="card" id="filtros" hidden>
+  <h2>Escolha o gerente e o corretor</h2>
   <div id="gerentesBox" hidden>
-    <div class="lbl">Gerente</div>
+    <div class="rot">Gerente</div>
     <div class="chips" id="gerentes" role="group" aria-label="Gerente"></div>
   </div>
   <div id="corretoresBox" hidden>
-    <div class="lbl">Corretor</div>
+    <div class="rot">Corretor</div>
     <div class="chips" id="corretores" role="group" aria-label="Corretor"></div>
   </div>
-</div></section>
+</section>
 
-<main><div class="wrap" id="out"></div></main>
+<main id="out"></main>
+
+<div class="acoes"><button id="sair" hidden>Sair</button></div>
+</div>
 
 <!-- Esta página não traz dados. Depois do login (o mesmo do Buscador), o Supabase entrega só
      as listas que aquele e-mail pode ver (regras da tabela similares_listas). -->
@@ -112,12 +139,13 @@ function renderGerentes() {
   $("gerentesBox").hidden = listas.length < 2; // com uma lista só, não há o que escolher
   $("gerentes").innerHTML = listas.map(l => `<button class="chip" data-g="${esc(l.gerente)}" aria-pressed="${S.gerente === l.gerente}">${esc(l.gerente)}</button>`).join("");
   const d = listas[0]?.data;
-  $("rodada").textContent = d ? "Lista de " + dBR(d) : "";
+  $("rodada").textContent = d ? " · Lista de " + dBR(d) : "";
   $("sair").hidden = !logado;
 }
 
 function renderCorretores() {
   $("corretoresBox").hidden = !aberto;
+  $("filtros").hidden = !aberto;
   if (!aberto) return;
   const cs = aberto.corretores;
   if (!cs.find(c => c.id === S.corretor)) S.corretor = (cs.find(c => c.externos) || cs[0] || {}).id || "";
@@ -128,10 +156,15 @@ function renderCorretores() {
 }
 
 function telaLogin(msg) {
-  $("out").innerHTML = `<div class="msg"><h2>Entrar</h2><p>Use o mesmo e-mail e senha do Buscador de Imóveis. Depois de entrar, escolha o gerente e o corretor.</p>
-    <form class="lock" id="lock"><input id="email" type="email" autocomplete="username" aria-label="E-mail" placeholder="E-mail" required>
-    <input id="senha" type="password" autocomplete="current-password" aria-label="Senha" placeholder="Senha" required><button id="entrar">Entrar</button></form>
-    <p class="err" id="err">${esc(msg || "")}</p></div>`;
+  $("out").innerHTML = `<div class="lock-screen"><div class="lock-box">
+    <h1>Q! Similares</h1>
+    <p class="lock-sub">Acesso restrito. Entre com o mesmo e-mail e senha do Buscador de Imóveis.</p>
+    <form id="lock">
+      <div class="campo"><label for="email">E-mail</label><input id="email" type="email" autocomplete="username" placeholder="seuemail@exemplo.com" required></div>
+      <div class="campo"><label for="senha">Senha</label><input id="senha" type="password" autocomplete="current-password" placeholder="Senha" required></div>
+      <button class="btn-primario" id="entrar">Entrar</button>
+      <div class="lock-erro" id="err" role="alert">${esc(msg || "")}</div>
+    </form></div></div>`;
   $("email").focus();
 }
 
@@ -162,8 +195,8 @@ function midasRow(m) {
   <div class="facts-col"><div class="where">${esc(m.endereco)}, ${esc(m.bairro)}${obs}</div><div class="facts">${esc(facts)}</div></div><div></div></li>`;
 }
 function section(title, items, row, note) {
-  return `<h3>${esc(title)}<span>${items.length} ${items.length === 1 ? "imóvel" : "imóveis"}${note ? " · " + esc(note) : ""}</span></h3>` +
-    (items.length ? `<ul class="list">${items.map(row).join("")}</ul>` : `<div class="empty">Nada com esse filtro.</div>`);
+  return `<section class="card"><h2>${esc(title)}<span class="cont">${items.length} ${items.length === 1 ? "imóvel" : "imóveis"}${note ? " · " + esc(note) : ""}</span></h2>` +
+    (items.length ? `<ul class="list">${items.map(row).join("")}</ul>` : `<div class="empty">Nada com esse filtro.</div>`) + `</section>`;
 }
 // Formato novo do PDF: todos os sites numa lista só ("Das imobiliárias")
 const listaUnica = c => c.externos.some(e => e.origem === "imobiliarias");
@@ -187,25 +220,27 @@ function results(c) {
 function notes() {
   const r = aberto?.rodada; if (!r) return "";
   const li = a => (a || []).map(t => `<li>${esc(t)}</li>`).join("");
-  return (r.intro || r.como_midas ? `<details><summary>Como foi a busca de ${esc(dBR(r.data))}</summary>${r.intro ? `<p>${esc(r.intro)}</p>` : ""}${r.como_midas ? `<p>${esc(r.como_midas)}</p>` : ""}</details>` : "") +
-  (r.fora?.length ? `<details><summary>O que ficou de fora e por quê</summary><ul>${li(r.fora)}</ul></details>` : "") +
-  (r.sites?.length ? `<details><summary>Sites das imobiliárias</summary><ul>${li(r.sites)}</ul></details>` : "") + `
+  return (r.intro || r.como_midas ? `<details class="card"><summary>Como foi a busca de ${esc(dBR(r.data))}</summary>${r.intro ? `<p>${esc(r.intro)}</p>` : ""}${r.como_midas ? `<p>${esc(r.como_midas)}</p>` : ""}</details>` : "") +
+  (r.fora?.length ? `<details class="card"><summary>O que ficou de fora e por quê</summary><ul>${li(r.fora)}</ul></details>` : "") +
+  (r.sites?.length ? `<details class="card"><summary>Sites das imobiliárias</summary><ul>${li(r.sites)}</ul></details>` : "") + `
   <p class="foot">Lista gerada a partir do documento do Claude Duet de ${esc(dBR(r.data))}. Uso interno da equipe.</p>`;
 }
 function renderMain() {
   if (!logado) return telaLogin();
-  if (carregando) { $("out").innerHTML = `<div class="msg">Carregando as listas…</div>`; return; }
-  if (!aberto) { $("out").innerHTML = `<div class="msg"><h2>Sem listas ainda</h2><p>A lista do dia ainda não foi enviada. Tente de novo mais tarde.</p></div>`; return; }
+  if (carregando) { $("out").innerHTML = `<div class="card"><p class="linha-note">Carregando as listas…</p></div>`; return; }
+  if (!aberto) { $("out").innerHTML = `<div class="card"><h2>Sem listas ainda</h2><p>A lista do dia ainda não foi enviada. Tente de novo mais tarde.</p></div>`; return; }
   const c = aberto.corretores.find(x => x.id === S.corretor);
-  if (!c || !c.externos) { $("out").innerHTML = `<div class="msg"><h2>${esc(c?.nome || "")}</h2><p>Sem lista nesta rodada. Veja o motivo em “O que ficou de fora e por quê”.</p></div>` + notes(); return; }
+  if (!c || !c.externos) { $("out").innerHTML = `<div class="card"><h2>${esc(c?.nome || "")}</h2><p>Sem lista nesta rodada. Veja o motivo em “O que ficou de fora e por quê”.</p></div>` + notes(); return; }
   const total = c.externos.length + c.midas_grupos.reduce((s, g) => s + g.itens.length, 0);
-  $("out").innerHTML = `<div class="person"><div><h2>${esc(c.nome)}</h2><p class="crit">${esc(c.criterio)}</p></div>
-  <div class="stats"><div><b>${c.externos.length}</b><span>outras imobiliárias</span></div><div><b>${total - c.externos.length}</b><span>no Midas</span></div></div></div>
-  <div class="tools">
-    <input id="busca" type="search" placeholder="Buscar por bairro, rua, código ou imobiliária" value="${esc(S.busca)}" aria-label="Buscar">
+  $("out").innerHTML = `<section class="card"><h2>${esc(c.nome)}</h2><p class="linha-note">${esc(c.criterio)}</p>
+  <div class="stats"><div class="stat destaque"><div class="val">${total}</div><div class="lbl">imóveis similares</div></div>
+  <div class="stat"><div class="val">${c.externos.length}</div><div class="lbl">outras imobiliárias</div></div>
+  <div class="stat"><div class="val">${total - c.externos.length}</div><div class="lbl">no Midas</div></div></div>
+  <div class="ferramentas">
+    <div class="busca-in"><svg class="busca-lupa" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="16.5" y1="16.5" x2="21" y2="21"/></svg><input id="busca" type="search" placeholder="Buscar por bairro, rua, código ou imobiliária" value="${esc(S.busca)}" aria-label="Buscar"></div>
     <select id="origem" aria-label="Origem">${origens(c).map(([v,t]) => `<option value="${v}"${S.origem === v ? " selected" : ""}>${t}</option>`).join("")}</select>
     <select id="ordem" aria-label="Ordem">${[["lista","Ordem da lista"],["preco","Menor preço"],["preco-","Maior preço"],["m2","Maior metragem"]].map(([v,t]) => `<option value="${v}"${S.ordem === v ? " selected" : ""}>${t}</option>`).join("")}</select>
-  </div><div id="res">${results(c)}</div>` + notes();
+  </div></section><div id="res">${results(c)}</div>` + notes();
 }
 function render() { renderGerentes(); renderCorretores(); renderMain(); }
 
@@ -219,7 +254,7 @@ async function carregar() {
   carregando = true; render();
   const {data, error} = await sb.from("similares_listas").select("gerente, data, dados").order("gerente");
   carregando = false;
-  if (error) { listas = []; aberto = null; render(); $("out").innerHTML = `<div class="msg"><h2>Não foi possível carregar</h2><p>${esc(error.message)}</p></div>`; return; }
+  if (error) { listas = []; aberto = null; render(); $("out").innerHTML = `<div class="card"><h2>Não foi possível carregar</h2><p>${esc(error.message)}</p></div>`; return; }
   // "Sem gerente" vai para o fim
   listas = (data || []).sort((a, b) => (a.gerente === "Sem gerente") - (b.gerente === "Sem gerente") || a.gerente.localeCompare(b.gerente, "pt-BR"));
   escolherGerente(listas.some(l => l.gerente === S.gerente) ? S.gerente : listas[0]?.gerente || "");
@@ -249,7 +284,7 @@ document.addEventListener("change", e => {
   if (e.target.id === "origem" || e.target.id === "ordem") { S[e.target.id] = e.target.value; const c = aberto?.corretores.find(x => x.id === S.corretor); if (c && $("res")) $("res").innerHTML = results(c); }
 });
 
-if (!sb) $("out").innerHTML = `<div class="msg"><h2>Não foi possível abrir</h2><p>A conexão com o login falhou. Recarregue a página.</p></div>`;
+if (!sb) $("out").innerHTML = `<div class="card"><h2>Não foi possível abrir</h2><p>A conexão com o login falhou. Recarregue a página.</p></div>`;
 else {
   render();
   sb.auth.onAuthStateChange((evento, sessao) => {
