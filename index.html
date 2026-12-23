@@ -55,6 +55,8 @@ input:focus,select:focus{outline:2px solid #222;outline-offset:-1px}
 .tag{display:inline-block;font-size:.66rem;font-weight:600;letter-spacing:.2px;background:#222;color:#fff;border-radius:999px;padding:1px 9px;margin-left:6px;vertical-align:1px}
 .tag.warn{background:var(--warn)}
 .go,#sair{display:inline-block;background:#222;color:#fff;border:1px solid #222;border-radius:999px;padding:8px 16px;font-size:.78rem;font-weight:600;letter-spacing:.2px;text-decoration:none;white-space:nowrap;cursor:pointer}
+.copiar{background:#fff;color:#222;border:1px solid #222;border-radius:999px;padding:5px 13px;font-size:.74rem;font-weight:500;cursor:pointer;font-family:inherit}
+.copiar:hover{background:#222;color:#fff}
 .go:hover,#sair:hover{background:#555;border-color:#555}
 .empty{color:var(--texto2);font-size:.84rem;padding:4px 0}
 details.card{padding:0 16px}
@@ -143,6 +145,8 @@ function renderCorretores() {
   if (!aberto) return;
   const cs = aberto.corretores;
   if (!cs.find(c => c.id === S.corretor)) S.corretor = (cs.find(c => c.externos) || cs[0] || {}).id || "";
+  // link próprio de cada corretor: ...#id (ex.: #leo-novaes)
+  if (S.corretor && location.hash !== "#" + S.corretor) history.replaceState(null, "", "#" + S.corretor);
   $("corretores").innerHTML = cs.map(c => {
     const n = c.externos ? c.externos.length + c.midas_grupos.reduce((s, g) => s + g.itens.length, 0) : 0;
     return `<button class="chip" data-c="${esc(c.id)}" aria-pressed="${S.corretor === c.id}">${esc(c.nome)}<span class="n">${c.externos ? n : "sem lista"}</span></button>`;
@@ -221,7 +225,7 @@ function renderMain() {
   const c = aberto.corretores.find(x => x.id === S.corretor);
   if (!c || !c.externos) { $("out").innerHTML = `<div class="card"><h2>${esc(c?.nome || "")}</h2><p>Sem lista nesta rodada. Veja o motivo em “O que ficou de fora e por quê”.</p></div>` + notes(); return; }
   const total = c.externos.length + c.midas_grupos.reduce((s, g) => s + g.itens.length, 0);
-  $("out").innerHTML = `<section class="card"><h2>${esc(c.nome)}</h2><p class="linha-note">${esc(c.criterio)}</p>
+  $("out").innerHTML = `<section class="card"><h2>${esc(c.nome)}<button class="copiar" id="copiar" type="button">Copiar link</button></h2><p class="linha-note">${esc(c.criterio)}</p>
   <div class="stats"><div class="stat destaque"><div class="val">${total}</div><div class="lbl">imóveis similares</div></div>
   <div class="stat"><div class="val">${c.externos.length}</div><div class="lbl">outras imobiliárias</div></div>
   <div class="stat"><div class="val">${total - c.externos.length}</div><div class="lbl">no Midas</div></div></div>
@@ -232,6 +236,17 @@ function renderMain() {
   </div></section><div id="res">${results(c)}</div>` + notes();
 }
 function render() { renderGerentes(); renderCorretores(); renderMain(); }
+
+// Abre o corretor do link (#id), achando o gerente dele. Devolve false se o link não bate com ninguém.
+function abrirLink() {
+  const id = decodeURIComponent(location.hash.slice(1));
+  const l = id && listas.find(l => l.dados.corretores.some(c => c.id === id));
+  if (!l) return false;
+  S.gerente = l.gerente; S.corretor = id; aberto = l.dados;
+  render(); scrollTo(0, 0);
+  return true;
+}
+addEventListener("hashchange", () => { if (logado && listas.length) abrirLink(); });
 
 function escolherGerente(nome) {
   S.gerente = nome; S.corretor = "";
@@ -246,7 +261,7 @@ async function carregar() {
   if (error) { listas = []; aberto = null; render(); $("out").innerHTML = `<div class="card"><h2>Não foi possível carregar</h2><p>${esc(error.message)}</p></div>`; return; }
   // "Sem gerente" vai para o fim
   listas = (data || []).sort((a, b) => (a.gerente === "Sem gerente") - (b.gerente === "Sem gerente") || a.gerente.localeCompare(b.gerente, "pt-BR"));
-  escolherGerente(listas.some(l => l.gerente === S.gerente) ? S.gerente : listas[0]?.gerente || "");
+  if (!abrirLink()) escolherGerente(listas.some(l => l.gerente === S.gerente) ? S.gerente : listas[0]?.gerente || "");
 }
 
 let timer = null;
@@ -258,6 +273,12 @@ document.addEventListener("click", e => {
   if (g) escolherGerente(g.dataset.g);
   if (c) { S.corretor = c.dataset.c; renderCorretores(); renderMain(); }
   if (e.target.id === "sair") sb.auth.signOut();
+  if (e.target.id === "copiar") {
+    const b = e.target, url = location.href;
+    const ok = () => { b.textContent = "Link copiado"; setTimeout(() => { b.textContent = "Copiar link"; }, 2000); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(ok, () => prompt("Copie o link:", url));
+    else prompt("Copie o link:", url);
+  }
 });
 document.addEventListener("submit", async e => {
   if (e.target.id !== "lock") return;
